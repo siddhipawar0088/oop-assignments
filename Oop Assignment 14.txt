@@ -1,0 +1,51 @@
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ofstream fout("employee.txt");
+
+    int id;
+    string name;
+    float salary;
+
+    cout << "Enter Employee ID: ";
+    cin >> id;
+
+    cout << "Enter Employee Name: ";
+    cin >> name;
+
+    cout << "Enter Employee Salary: ";
+    cin >> salary;
+
+    fout << id << " " << name << " " << salary;
+    fout.close();
+
+    cout << "\nEmployee details saved successfully!\n";
+
+    ifstream fin("employee.txt");
+
+    cout << "\nEmployee Details:\n";
+
+    fin >> id >> name >> salary;
+
+    cout << "Employee ID: " << id << endl;
+    cout << "Employee Name: " << name << endl;
+    cout << "Employee Salary: " << salary << endl;
+
+    fin.close();
+
+    return 0;
+}
+Output:-
+Enter Employee ID: 101
+Enter Employee Name: Rahul
+Enter Employee Salary: 25000
+
+Employee details saved successfully!
+
+Employee Details:
+Employee ID: 101
+Employee Name: Rahul
+Employee Salary: 25000
