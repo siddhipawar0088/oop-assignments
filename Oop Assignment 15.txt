@@ -1,0 +1,98 @@
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    int choice;
+    string text;
+    string filename = "document.txt";
+
+    do {
+        cout << "\n1. Create File";
+        cout << "\n2. Write / Update File";
+        cout << "\n3. Read File";
+        cout << "\n4. Append Data";
+        cout << "\n0. Exit";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch(choice) {
+
+        case 1: {
+            ofstream fout(filename);
+            cout << "File created successfully!\n";
+            fout.close();
+            break;
+        }
+
+        case 2: {
+            ofstream fout(filename, ios::out);
+            cout << "Enter document content: ";
+            cin.ignore();
+            getline(cin, text);
+            fout << text;
+            fout.close();
+            cout << "File updated successfully!\n";
+            break;
+        }
+
+        case 3: {
+            ifstream fin(filename);
+            if (!fin) {
+                cout << "File not found!\n";
+                break;
+            }
+
+            cout << "\nDocument Content:\n";
+            while (getline(fin, text)) {
+                cout << text << endl;
+            }
+            fin.close();
+            break;
+        }
+
+        case 4: {
+            ofstream fout(filename, ios::app);
+            cout << "Enter additional content: ";
+            cin.ignore();
+            getline(cin, text);
+            fout << text << endl;
+            fout.close();
+            cout << "Data appended successfully!\n";
+            break;
+        }
+
+        case 0:
+            cout << "Exiting program...";
+            break;
+
+        default:
+            cout << "Invalid choice!";
+        }
+
+    } while(choice != 0);
+
+    return 0;
+}
+output:-
+1. Create File
+2. Write / Update File
+3. Read File
+4. Append Data
+0. Exit
+
+Enter your choice: 1
+File created successfully!
+
+Enter your choice: 2
+Enter document content: Hello World
+File updated successfully!
+
+Enter your choice: 3
+Document Content:
+Hello World
+
+Enter your choice: 0
+Exiting program...
